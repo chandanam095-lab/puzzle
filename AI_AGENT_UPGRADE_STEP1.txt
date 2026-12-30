@@ -1,0 +1,29 @@
+SLIDING PUZZLE SOLVER -> AI AGENT (STEP 1)
+
+WHAT CHANGED
+1. Added src/components/PuzzleAgent.ts.
+2. Connected PuzzleAgent in src/index.ts.
+3. Updated src/views/ButtonsView.ts so the Solve button asks the Agent to solve the puzzle.
+
+AGENT CYCLE
+OBSERVE: PuzzleAgent copies the current board state.
+THINK/PLAN: It calls the existing A* Solver with the selected heuristic.
+ACT: It asks BoardView to animate the returned sequence of moves.
+GOAL CHECK: The existing BoardView checks completion after the final animated move.
+
+IMPORTANT
+- The existing A* algorithm and both heuristics were retained.
+- The existing comparison feature still calls Solver directly so it can compare both heuristics fairly from the same starting board.
+- The project production build completed successfully in the test environment.
+
+HOW TO USE THIS ZIP
+1. Extract this ZIP to a new folder. Keep your original project as a backup.
+2. Open the extracted folder in VS Code.
+3. Open a terminal in that folder.
+4. If node_modules is not present, run: npm install
+5. In PowerShell, run: $env:NODE_OPTIONS="--openssl-legacy-provider"
+6. Run: npm start
+7. Click Solve and confirm the puzzle is automatically completed.
+
+NEXT STEP
+After confirming this works on your laptop, we can add visible Agent status messages (Observing, Thinking, Acting, Goal reached) and a clearer Agent panel in the interface.
